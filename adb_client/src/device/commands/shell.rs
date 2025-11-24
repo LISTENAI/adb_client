@@ -28,6 +28,8 @@ impl<T: ADBMessageTransport> ADBMessageDevice<T> {
             output.write_all(&response.into_payload())?;
         }
 
+        self.close_session()?;
+
         Ok(())
     }
 

@@ -302,6 +302,17 @@ impl<T: ADBMessageTransport> ADBMessageDevice<T> {
         Ok(response)
     }
 
+    pub(crate) fn close_session(&mut self) -> Result<()> {
+        let message = ADBTransportMessage::new(
+            MessageCommand::Clse,
+            self.get_local_id()?,
+            self.get_remote_id()?,
+            &[],
+        );
+        self.get_transport_mut().write_message(message)?;
+        Ok(())
+    }
+
     pub(crate) fn get_local_id(&self) -> Result<u32> {
         self.local_id.ok_or(RustADBError::ADBRequestFailed(
             "connection not opened, no local_id".into(),
